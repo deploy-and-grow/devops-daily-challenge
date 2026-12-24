@@ -6,6 +6,10 @@
 
 Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — with one bite-size real-life problem daily. No theory overload. Just the problem, your brain, and the solution next day.
 
+## 🎮 Play the app
+
+**[▶ Open DevOps Daily Challenge app](https://deploy-and-grow.github.io/devops-daily-challenge/)** — solve today's problem, keep your streak 🔥, then follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) for tomorrow's solution.
+
 ## 🎯 How it works
 
 1. **Watch** today's challenge on Instagram: [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/)

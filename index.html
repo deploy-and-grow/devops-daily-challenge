@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Daily Challenge — DeployAndGrow</title>
+<meta name="description" content="One real DevOps problem every day. Solve it, keep your streak, follow @deploy.and.grow on Instagram.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#e6ebf2;color:#1c2b3a;min-height:100vh;padding:20px 16px 40px}
+  .wrap{max-width:560px;margin:0 auto}
+  .card{background:#e6ebf2;border-radius:28px;padding:24px;box-shadow:10px 10px 24px #c3ccd9,-10px -10px 24px #ffffff;margin-bottom:22px}
+  .well{background:#e6ebf2;border-radius:20px;padding:18px;box-shadow:inset 6px 6px 14px #c3ccd9,inset -6px -6px 14px #ffffff}
+  h1{font-size:28px;line-height:1.15}
+  .brand{font-weight:800;background:linear-gradient(90deg,#0e7490,#059669);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#5b6b7d;margin-top:6px}
+  .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#b45309;box-shadow:inset 3px 3px 7px #c3ccd9,inset -3px -3px 7px #fff;margin-bottom:12px}
+  .q{font-size:21px;font-weight:700;line-height:1.35;margin-bottom:14px}
+  code{background:#0b1e3a;color:#7dd3fc;padding:2px 8px;border-radius:8px;font-size:.92em}
+  .opts{display:grid;gap:12px;margin-top:6px}
+  button{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:18px;padding:15px 18px;background:#e6ebf2;color:#1c2b3a;box-shadow:6px 6px 14px #c3ccd9,-6px -6px 14px #fff;transition:.15s;text-align:left}
+  button:active{box-shadow:inset 5px 5px 12px #c3ccd9,inset -5px -5px 12px #fff}
+  button.right{color:#047857} button.wrong{color:#b91c1c}
+  .cta{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);box-shadow:6px 6px 14px #c3ccd9,-6px -6px 14px #fff;margin-top:14px}
+  .row{display:flex;gap:14px}.row .well{flex:1;text-align:center}
+  .num{font-size:30px;font-weight:900;color:#0e7490}.lbl{font-size:12px;color:#5b6b7d;font-weight:700;letter-spacing:.05em}
+  #msg{margin-top:14px;font-weight:700;min-height:22px}
+  .small{font-size:13px;color:#5b6b7d;text-align:center}
+  a{color:#0e7490;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🚀 DevOps Daily Challenge</h1>
+    <p class="sub">by <span class="brand">DeployAndGrow</span> · Build • Deploy • Grow</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="well"><div class="num" id="streak">0</div><div class="lbl">DAY STREAK 🔥</div></div>
+      <div class="well"><div class="num" id="score">0</div><div class="lbl">SOLVED ✅</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">TODAY'S CHALLENGE · DOCKER</span>
+    <p class="q">Your container starts... then immediately STOPS. Which command do you run FIRST?</p>
+    <div class="opts" id="opts">
+      <button data-ok="0"><code>docker restart myapp</code> — just restart it</button>
+      <button data-ok="1"><code>docker logs myapp</code> — see why it died</button>
+      <button data-ok="0"><code>docker rm myapp</code> — delete and rebuild</button>
+      <button data-ok="0"><code>docker build .</code> — build again</button>
+    </div>
+    <p id="msg"></p>
+    <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
+  </div>
+
+  <div class="card">
+    <span class="tag">PAST CHALLENGES</span>
+    <div class="well">
+      <p>☸️ <b>Kubernetes:</b> 3 waiters → 10 waiters, food still LATE. Why?<br>
+      🐧 <b>Linux:</b> Port already in use! Who is using it?</p>
+      <p style="margin-top:10px">Solutions: <a href="https://github.com/deploy-and-grow/devops-daily-challenge/tree/main/solutions">github.com/deploy-and-grow/devops-daily-challenge</a></p>
+    </div>
+    <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="https://github.com/deploy-and-grow/devops-daily-challenge" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>
+  </div>
+
+  <p class="small">One real DevOps problem every day · New reel daily 7:30 PM IST · Answer next day in Story</p>
+</div>
+<script>
+  const today=new Date().toISOString().slice(0,10);
+  let s=JSON.parse(localStorage.getItem('dag')||'{"streak":0,"score":0,"last":""}');
+  function render(){streak.textContent=s.streak;score.textContent=s.score}
+  render();
+  document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.ok==='1';
+    b.classList.add(ok?'right':'wrong');
+    if(ok){
+      msg.textContent='✅ Correct! docker logs first — see WHY it died. Full solution tomorrow in Story.';
+      if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
+    }else{
+      msg.textContent='❌ Not first. Think: how do you see WHY it stopped? Try again!';
+    }
+  });
+</script>
+</body>
+</html>
