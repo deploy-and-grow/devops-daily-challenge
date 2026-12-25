@@ -44,13 +44,13 @@
   </div>
 
   <div class="card">
-    <span class="tag">TODAY'S CHALLENGE · DOCKER</span>
-    <p class="q">Your container starts... then immediately STOPS. Which command do you run FIRST?</p>
+    <span class="tag">TODAY'S CHALLENGE · SSH</span>
+    <p class="q">"Permission denied (publickey)" — what do you check FIRST?</p>
     <div class="opts" id="opts">
-      <button data-ok="0"><code>docker restart myapp</code> — just restart it</button>
-      <button data-ok="1"><code>docker logs myapp</code> — see why it died</button>
-      <button data-ok="0"><code>docker rm myapp</code> — delete and rebuild</button>
-      <button data-ok="0"><code>docker build .</code> — build again</button>
+      <button data-ok="1"><code>chmod 400 key.pem</code> — key file permissions</button>
+      <button data-ok="0">Restart the server</button>
+      <button data-ok="0">Delete the key and give up</button>
+      <button data-ok="0">Turn off the firewall</button>
     </div>
     <p id="msg"></p>
     <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
@@ -77,10 +77,10 @@
     const ok=b.dataset.ok==='1';
     b.classList.add(ok?'right':'wrong');
     if(ok){
-      msg.textContent='✅ Correct! docker logs first — see WHY it died. Full solution tomorrow in Story.';
+      msg.textContent='✅ Correct first check! Key too open = SSH refuses. Full solution tomorrow in Story.';
       if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
     }else{
-      msg.textContent='❌ Not first. Think: how do you see WHY it stopped? Try again!';
+      msg.textContent='❌ Not first. SSH is strict about your key file. Try again!';
     }
   });
 </script>
