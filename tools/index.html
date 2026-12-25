@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free DevOps Tools — Dockerfile Generator & Cron Maker | DeployAndGrow</title>
+<meta name="description" content="Free DevOps tools by DeployAndGrow: generate a production Dockerfile for Node, Python, Java or Go, and build cron expressions with a plain-English preview. No signup.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e9eef5;color:#16283c;min-height:100vh;padding:28px 16px 48px}
+  .wrap{max-width:640px;margin:0 auto}
+  .card{background:#f4f7fb;border-radius:24px;padding:26px 24px;box-shadow:10px 10px 26px #c7d1df,-10px -10px 26px #ffffff;margin-bottom:24px;border:1px solid #ffffff}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#0e7490;text-transform:uppercase}
+  h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 6px}
+  h2{font-size:22px;letter-spacing:-.01em;margin:6px 0 4px}
+  .sub{color:#5b6b7d;line-height:1.5}
+  .rule{width:44px;height:4px;border-radius:99px;background:#f97316;margin:14px 0}
+  label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b6b7d;margin:16px 0 7px}
+  select,input{width:100%;font:inherit;font-weight:600;color:#16283c;background:#e9eef5;border:0;border-radius:14px;padding:13px 14px;box-shadow:inset 5px 5px 11px #c7d1df,inset -5px -5px 11px #ffffff;outline:none}
+  select:focus,input:focus{box-shadow:inset 5px 5px 11px #c7d1df,inset -5px -5px 11px #ffffff,0 0 0 2px #0e7490}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  pre{background:#0b1e3a;color:#bae6fd;border-radius:16px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.65;margin-top:18px;white-space:pre}
+  .human{margin-top:14px;font-weight:700;color:#0e7490;line-height:1.5}
+  button,.cta{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:16px;padding:14px 18px;background:#e9eef5;color:#16283c;box-shadow:6px 6px 14px #c7d1df,-6px -6px 14px #ffffff;transition:.15s;width:100%;margin-top:14px;text-align:center;text-decoration:none;display:block}
+  button:active{box-shadow:inset 5px 5px 12px #c7d1df,inset -5px -5px 12px #ffffff}
+  .cta{color:#fff;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6)}
+  .cta.teal{background:linear-gradient(90deg,#0e7490,#059669)}
+  .nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .nav a{flex:1;min-width:150px}
+  .small{font-size:13px;color:#5b6b7d;text-align:center;line-height:1.6}
+  .brand{font-weight:800;background:linear-gradient(90deg,#0e7490,#059669);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <p class="eyebrow">DeployAndGrow · Free Tools</p>
+    <h1>🛠️ Free DevOps Tools</h1>
+    <div class="rule"></div>
+    <p class="sub">By <span class="brand">DeployAndGrow</span> — Build • Deploy • Grow. No signup, runs in your browser.</p>
+    <div class="nav">
+      <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow</a>
+      <a class="cta teal" href="../">🎮 Daily Challenge app</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="eyebrow">Tool 01</p>
+    <h2>🐳 Dockerfile Generator</h2>
+    <p class="sub">Pick your stack — get a production-ready Dockerfile.</p>
+
+    <label for="lang">Language</label>
+    <select id="lang">
+      <option value="node">Node.js</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="go">Go</option>
+    </select>
+
+    <div class="grid">
+      <div>
+        <label for="port">Port</label>
+        <input id="port" type="number" value="3000" min="1" max="65535">
+      </div>
+      <div>
+        <label for="cmd">Start command</label>
+        <input id="cmd" type="text" value="node index.js">
+      </div>
+    </div>
+
+    <pre id="dockerOut"></pre>
+    <button id="copyDocker">📋 Copy Dockerfile</button>
+  </div>
+
+  <div class="card">
+    <p class="eyebrow">Tool 02</p>
+    <h2>⏰ Cron Expression Maker</h2>
+    <p class="sub">Pick a schedule — get the cron expression in plain English.</p>
+
+    <label for="freq">Frequency</label>
+    <select id="freq">
+      <option value="minutes">Every N minutes</option>
+      <option value="hourly">Every hour</option>
+      <option value="daily" selected>Every day</option>
+      <option value="weekdays">Weekdays (Mon–Fri)</option>
+      <option value="weekly">Every week</option>
+      <option value="monthly">Every month</option>
+    </select>
+
+    <div class="grid">
+      <div id="nWrap" style="display:none">
+        <label for="everyN">Every (minutes)</label>
+        <input id="everyN" type="number" value="15" min="1" max="59">
+      </div>
+      <div id="timeWrap">
+        <label for="time">Time</label>
+        <input id="time" type="time" value="09:00">
+      </div>
+      <div id="dowWrap" style="display:none">
+        <label for="dow">Day of week</label>
+        <select id="dow">
+          <option value="1">Monday</option><option value="2">Tuesday</option>
+          <option value="3">Wednesday</option><option value="4">Thursday</option>
+          <option value="5">Friday</option><option value="6">Saturday</option>
+          <option value="0">Sunday</option>
+        </select>
+      </div>
+      <div id="domWrap" style="display:none">
+        <label for="dom">Day of month</label>
+        <input id="dom" type="number" value="1" min="1" max="31">
+      </div>
+    </div>
+
+    <pre id="cronOut"></pre>
+    <p class="human" id="cronHuman"></p>
+    <button id="copyCron">📋 Copy cron expression</button>
+  </div>
+
+  <p class="small">Free tools by <a href="https://www.instagram.com/deploy.and.grow/">@deploy.and.grow</a> · Daily DevOps reel 7:30 PM IST · <a href="../">Play today's challenge</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const defaults={node:{port:3000,cmd:'node index.js'},python:{port:8000,cmd:'python app.py'},java:{port:8080,cmd:'java -jar app.jar'},go:{port:8080,cmd:'./app'}};
+function dockerfile(){
+  const lang=$('lang').value, port=$('port').value||3000, cmd=($('cmd').value||'').trim();
+  const parts=cmd.split(/\s+/).filter(Boolean);
+  const cmdJson='CMD ['+parts.map(p=>JSON.stringify(p)).join(', ')+']';
+  const t={
+node:`# syntax=docker/dockerfile:1
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+ENV NODE_ENV=production
+USER node
+EXPOSE ${port}
+${cmdJson}`,
+python:`# syntax=docker/dockerfile:1
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN useradd -m appuser
+USER appuser
+EXPOSE ${port}
+${cmdJson}`,
+java:`# syntax=docker/dockerfile:1
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY target/*.jar app.jar
+RUN adduser -D appuser
+USER appuser
+EXPOSE ${port}
+${cmdJson}`,
+go:`# syntax=docker/dockerfile:1
+FROM golang:1.22-alpine AS build
+WORKDIR /src
+COPY . .
+RUN go build -o /app .
+
+FROM alpine:3.20
+WORKDIR /
+COPY --from=build /app /app
+RUN adduser -D appuser
+USER appuser
+EXPOSE ${port}
+${cmdJson}`};
+  $('dockerOut').textContent=t[lang];
+}
+$('lang').onchange=()=>{const d=defaults[$('lang').value];$('port').value=d.port;$('cmd').value=d.cmd;dockerfile()};
+['port','cmd'].forEach(id=>$(id).oninput=dockerfile);
+dockerfile();
+
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function cron(){
+  const f=$('freq').value;
+  $('nWrap').style.display=f==='minutes'?'':'none';
+  $('timeWrap').style.display=f==='minutes'||f==='hourly'?'none':'';
+  $('dowWrap').style.display=f==='weekly'?'':'none';
+  $('domWrap').style.display=f==='monthly'?'':'none';
+  const [h,m]=($('time').value||'09:00').split(':').map(Number);
+  const hh=String(h).padStart(2,'0'), mm=String(m).padStart(2,'0');
+  let expr='', human='';
+  if(f==='minutes'){const n=Math.min(59,Math.max(1,+$('everyN').value||15));expr=`*/${n} * * * *`;human=`Runs every ${n} minute${n>1?'s':''}, all day, every day.`}
+  else if(f==='hourly'){expr='0 * * * *';human='Runs at minute 0 of every hour.'}
+  else if(f==='daily'){expr=`${m} ${h} * * *`;human=`Runs every day at ${hh}:${mm}.`}
+  else if(f==='weekdays'){expr=`${m} ${h} * * 1-5`;human=`Runs Monday to Friday at ${hh}:${mm}.`}
+  else if(f==='weekly'){const d=$('dow').value;expr=`${m} ${h} * * ${d}`;human=`Runs every ${days[d]} at ${hh}:${mm}.`}
+  else{const d=Math.min(31,Math.max(1,+$('dom').value||1));expr=`${m} ${h} ${d} * *`;human=`Runs on day ${d} of every month at ${hh}:${mm}.`}
+  $('cronOut').textContent=expr;
+  $('cronHuman').textContent='🕘 '+human;
+}
+['freq','everyN','time','dow','dom'].forEach(id=>{$(id).oninput=cron;$(id).onchange=cron});
+cron();
+
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text);btn.textContent='✅ Copied!'}
+  catch(e){btn.textContent='⚠️ Copy failed — select the text manually'}
+  setTimeout(()=>btn.textContent=btn.dataset.label,1800);
+}
+$('copyDocker').dataset.label=$('copyDocker').textContent;
+$('copyCron').dataset.label=$('copyCron').textContent;
+$('copyDocker').onclick=e=>copy($('dockerOut').textContent,e.target);
+$('copyCron').onclick=e=>copy($('cronOut').textContent,e.target);
+</script>
+</body>
+</html>

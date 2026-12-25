@@ -10,6 +10,13 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 **[▶ Open DevOps Daily Challenge app](https://deploy-and-grow.github.io/devops-daily-challenge/)** — solve today's problem, keep your streak 🔥, then follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) for tomorrow's solution.
 
+## 🛠️ Free DevOps tools
+
+**[▶ Open free DevOps tools](https://deploy-and-grow.github.io/devops-daily-challenge/tools/)** — no signup, runs in your browser:
+
+- 🐳 **Dockerfile Generator** — Node / Python / Java / Go, production-ready Dockerfile with one click
+- ⏰ **Cron Expression Maker** — pick a schedule, get the cron expression in plain English
+
 ## 🎯 How it works
 
 1. **Watch** today's challenge on Instagram: [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/)
