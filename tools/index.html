@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free DevOps Tools — Dockerfile Generator & Cron Maker | DeployAndGrow</title>
-<meta name="description" content="Free DevOps tools by DeployAndGrow: generate a production Dockerfile for Node, Python, Java or Go, and build cron expressions with a plain-English preview. No signup.">
+<title>Free DevOps Tools — Dockerfile, Cron, chmod & YAML | DeployAndGrow</title>
+<meta name="description" content="Free DevOps tools by DeployAndGrow: Dockerfile generator, cron expression maker, chmod calculator and YAML validator. No signup, runs in your browser.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e9eef5;color:#16283c;min-height:100vh;padding:28px 16px 48px}
@@ -30,6 +30,15 @@
   .nav a{flex:1;min-width:150px}
   .small{font-size:13px;color:#5b6b7d;text-align:center;line-height:1.6}
   .brand{font-weight:800;background:linear-gradient(90deg,#0e7490,#059669);-webkit-background-clip:text;background-clip:text;color:transparent}
+  textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:#16283c;background:#e9eef5;border:0;border-radius:14px;padding:13px 14px;box-shadow:inset 5px 5px 11px #c7d1df,inset -5px -5px 11px #ffffff;outline:none;min-height:170px;resize:vertical;line-height:1.6}
+  textarea:focus{box-shadow:inset 5px 5px 11px #c7d1df,inset -5px -5px 11px #ffffff,0 0 0 2px #0e7490}
+  .perm-grid{display:grid;grid-template-columns:1fr repeat(3,64px);gap:10px;align-items:center;margin-top:8px}
+  .perm-grid .head{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b6b7d;text-align:center}
+  .perm-grid .who{font-weight:800}
+  .perm-grid input[type=checkbox]{width:26px;height:26px;accent-color:#0e7490;justify-self:center;box-shadow:none;cursor:pointer}
+  .result{margin-top:16px;padding:14px 16px;border-radius:14px;font-weight:700;line-height:1.6;display:none}
+  .result.ok{display:block;background:#dcfce7;color:#166534}
+  .result.err{display:block;background:#fee2e2;color:#991b1b}
 </style>
 </head>
 <body>
@@ -116,6 +125,43 @@
     <pre id="cronOut"></pre>
     <p class="human" id="cronHuman"></p>
     <button id="copyCron">📋 Copy cron expression</button>
+  </div>
+
+  <div class="card">
+    <p class="eyebrow">Tool 03</p>
+    <h2>🔐 chmod Calculator</h2>
+    <p class="sub">Tick the permissions — get the numeric and symbolic code.</p>
+
+    <div class="perm-grid" id="permGrid">
+      <span></span><span class="head">Read</span><span class="head">Write</span><span class="head">Execute</span>
+      <span class="who">Owner</span>
+      <input type="checkbox" data-g="0" data-b="4" checked aria-label="Owner read">
+      <input type="checkbox" data-g="0" data-b="2" checked aria-label="Owner write">
+      <input type="checkbox" data-g="0" data-b="1" checked aria-label="Owner execute">
+      <span class="who">Group</span>
+      <input type="checkbox" data-g="1" data-b="4" checked aria-label="Group read">
+      <input type="checkbox" data-g="1" data-b="2" aria-label="Group write">
+      <input type="checkbox" data-g="1" data-b="1" checked aria-label="Group execute">
+      <span class="who">Others</span>
+      <input type="checkbox" data-g="2" data-b="4" checked aria-label="Others read">
+      <input type="checkbox" data-g="2" data-b="2" aria-label="Others write">
+      <input type="checkbox" data-g="2" data-b="1" checked aria-label="Others execute">
+    </div>
+
+    <pre id="chmodOut"></pre>
+    <p class="human" id="chmodHuman"></p>
+    <button id="copyChmod">📋 Copy chmod command</button>
+  </div>
+
+  <div class="card">
+    <p class="eyebrow">Tool 04</p>
+    <h2>✅ YAML Validator</h2>
+    <p class="sub">Paste YAML — basic checks for tabs, indentation and structure. Runs only in your browser, nothing is uploaded.</p>
+
+    <label for="yamlIn">Your YAML</label>
+    <textarea id="yamlIn" spellcheck="false" placeholder="name: myapp&#10;replicas: 3&#10;ports:&#10;  - 3000"></textarea>
+    <button id="checkYaml">🔍 Validate YAML</button>
+    <p class="result" id="yamlResult"></p>
   </div>
 
   <p class="small">Free tools by <a href="https://www.instagram.com/deploy.and.grow/">@deploy.and.grow</a> · Daily DevOps reel 7:30 PM IST · <a href="../">Play today's challenge</a></p>
@@ -207,6 +253,63 @@ $('copyDocker').dataset.label=$('copyDocker').textContent;
 $('copyCron').dataset.label=$('copyCron').textContent;
 $('copyDocker').onclick=e=>copy($('dockerOut').textContent,e.target);
 $('copyCron').onclick=e=>copy($('cronOut').textContent,e.target);
+
+// chmod Calculator
+function chmodCalc(){
+  const sums=[0,0,0], sym=[['-','-','-'],['-','-','-'],['-','-','-']];
+  const letters={4:'r',2:'w',1:'x'}, pos={4:0,2:1,1:2};
+  document.querySelectorAll('#permGrid input[type=checkbox]').forEach(cb=>{
+    if(cb.checked){const g=+cb.dataset.g,b=+cb.dataset.b;sums[g]+=b;sym[g][pos[b]]=letters[b];}
+  });
+  const num=sums.join(''), symbolic=sym.map(s=>s.join('')).join('');
+  $('chmodOut').textContent=`chmod ${num} file\n${symbolic}`;
+  const names=['Owner','Group','Others'];
+  $('chmodHuman').textContent='🔐 '+names.map((n,i)=>`${n}: ${sym[i].join('')}`).join(' · ');
+  return `chmod ${num} file`;
+}
+document.querySelectorAll('#permGrid input[type=checkbox]').forEach(cb=>cb.onchange=chmodCalc);
+chmodCalc();
+$('copyChmod').dataset.label=$('copyChmod').textContent;
+$('copyChmod').onclick=e=>copy(chmodCalc(),e.target);
+
+// YAML Validator — basic client-side checks (tabs, indentation, key: value structure)
+function validateYaml(text){
+  const lines=text.split('\n');
+  const errors=[];
+  let content=0, prevIndent=0;
+  lines.forEach((raw,i)=>{
+    const n=i+1;
+    if(raw.includes('\t')){errors.push(`Line ${n}: tab character found — YAML needs spaces, not tabs.`);return;}
+    const line=raw.replace(/\s+$/,'');
+    const trimmed=line.trim();
+    if(!trimmed||trimmed.startsWith('#')||trimmed==='---'||trimmed==='...')return;
+    content++;
+    const indent=line.length-line.trimStart().length;
+    if(indent%2!==0)errors.push(`Line ${n}: indentation is ${indent} space(s) — use multiples of 2.`);
+    if(indent>prevIndent+2&&content>1)errors.push(`Line ${n}: indentation jumps too deep (from ${prevIndent} to ${indent} spaces).`);
+    prevIndent=indent;
+    const body=trimmed.startsWith('- ')?trimmed.slice(2).trim():trimmed;
+    if(body&&!body.startsWith('-')){
+      const colon=body.indexOf(':');
+      if(colon===-1&&!/^['"].*['"]$/.test(body)&&isNaN(body)&&!['true','false','null','~'].includes(body.toLowerCase()))
+        errors.push(`Line ${n}: "${body}" has no colon — expected "key: value".`);
+      else if(colon>0&&body[colon+1]&&body[colon+1]!==' '&&!body.slice(colon+1).startsWith('//'))
+        errors.push(`Line ${n}: missing space after colon — write "key: value".`);
+    }
+    const quotes=(body.match(/"/g)||[]).length;
+    if(quotes%2!==0)errors.push(`Line ${n}: unclosed double quote.`);
+  });
+  if(!content)return{ok:false,msg:'⚠️ Nothing to validate — paste some YAML first.'};
+  if(errors.length)return{ok:false,msg:'❌ Found '+errors.length+' issue(s):\n'+errors.slice(0,6).join('\n')};
+  return{ok:true,msg:`✅ Looks good! ${content} content line(s) passed basic checks (no tabs, indentation and key: value structure OK). Note: basic check only — a full parser may still catch deeper issues.`};
+}
+$('checkYaml').onclick=()=>{
+  const r=validateYaml($('yamlIn').value);
+  const el=$('yamlResult');
+  el.className='result '+(r.ok?'ok':'err');
+  el.style.whiteSpace='pre-line';
+  el.textContent=r.msg;
+};
 </script>
 </body>
 </html>
