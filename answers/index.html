@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Answers — DeployAndGrow</title><meta name="description" content="Every DeployAndGrow reel challenge answer in one place.">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#eef2f7;color:#16283c;padding:20px 16px 40px}.wrap{max-width:640px;margin:auto}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px rgba(22,40,60,.08);margin-bottom:18px}
+h1{font-size:30px}.sub{color:#5b6b7d;margin-top:6px}.tag{font-size:12px;font-weight:800;letter-spacing:.08em;color:#0e7490}
+h2{font-size:20px;margin:6px 0 8px}p,li{line-height:1.55;color:#33475e}code{background:#0b1e3a;color:#7dd3fc;padding:2px 8px;border-radius:8px;font-size:.9em}
+.ans{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:600;color:#065f46}
+.cta{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:16px;color:#fff;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);margin-top:14px}
+a{color:#0e7490;font-weight:700}.small{font-size:13px;color:#5b6b7d;text-align:center}</style></head><body><div class="wrap">
+<div class="card"><p class="tag">DEPLOYANDGROW · BUILD • DEPLOY • GROW</p><h1>✅ All Challenge Answers</h1>
+<p class="sub">Every reel challenge, answered. New answer added after each reel.</p>
+<a class="cta" href="https://www.instagram.com/deploy.and.grow/">📸 Follow @deploy.and.grow</a></div>
+
+<div class="card"><p class="tag">KUBERNETES</p><h2>3 waiters → 10 waiters, food still LATE. Why?</h2>
+<p>More pods, same bottleneck.</p><div class="ans">Answer: The kitchen = database is the bottleneck. Or pods not ready, low CPU/memory limits, or one slow API/lock. Find the bottleneck first — only increasing replicas is not the solution.</div></div>
+
+<div class="card"><p class="tag">LINUX</p><h2>Port already in use! Who is using it?</h2>
+<div class="ans">Answer: <code>lsof -i:8080</code> shows the PID. <code>ss -tlnp</code> also works. Kill only if safe — find first, kill second.</div></div>
+
+<div class="card"><p class="tag">DOCKER</p><h2>Container starts… then STOPS! First command?</h2>
+<div class="ans">Answer: <code>docker logs myapp</code> first — read why it crashed. Confirm with <code>docker ps -a</code>.</div></div>
+
+<div class="card"><p class="tag">SSH</p><h2>Permission denied (publickey) — check first?</h2>
+<div class="ans">Answer: <code>chmod 400 key.pem</code>, right key + right user (<code>ssh -i key.pem ubuntu@server</code>), and public key present in <code>~/.ssh/authorized_keys</code>.</div></div>
+
+<div class="card"><p class="tag">KUBECTL</p><h2>Pod in CrashLoopBackOff! Which command FIRST?</h2>
+<div class="ans">Answer: <code>kubectl describe pod &lt;name&gt;</code> first — check Events for the reason. Then <code>kubectl logs &lt;pod&gt; --previous</code> for the crash logs.</div></div>
+
+<div class="card"><p class="tag">NGINX · 502</p><h2>502 Bad Gateway, but the app is running! Check FIRST?</h2>
+<div class="ans">Answer: Nginx error logs first: <code>tail -f /var/log/nginx/error.log</code>. Then check the port match — <code>proxy_pass</code> port must equal the app port (e.g. 3000), and confirm the app is listening.</div></div>
+
+<div class="card"><p class="tag">JAVASCRIPT · CONFUSING CONCEPTS</p><h2>null == undefined — true or false?</h2>
+<div class="ans">Answer: <b>true</b> — special case. <code>==</code> converts types (5 == "5" is true), <code>===</code> checks value + type (5 === "5" is false). Always prefer <code>===</code>.</div></div>
+
+<div class="card"><p class="tag">DOCKER SERIES PART 1</p><h2>Container stops — does the data survive?</h2>
+<div class="ans">Answer: Without a volume, data inside the container is lost when it is removed. Use a <b>volume</b> so data survives container restarts and removal.</div></div>
+
+<div class="card"><p class="tag">MORE</p><h2>Free tools & daily challenge</h2>
+<p><a href="../">DevOps Daily Challenge</a> · <a href="../tools/">Free DevOps Tools</a> · <a href="https://github.com/deploy-and-grow/docker-guide">Docker Guide</a></p>
+<a class="cta" href="https://www.instagram.com/deploy.and.grow/">📸 Follow @deploy.and.grow — new reel daily</a></div>
+<p class="small">DeployAndGrow · Answers updated with every reel</p>
+</div></body></html>

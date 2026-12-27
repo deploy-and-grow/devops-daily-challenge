@@ -10,6 +10,10 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 **[▶ Open DevOps Daily Challenge app](https://deploy-and-grow.github.io/devops-daily-challenge/)** — solve today's problem, keep your streak 🔥, then follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) for tomorrow's solution.
 
+## ✅ All challenge answers
+
+**[▶ Open all answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/)** — every reel challenge answered in one place, updated with each reel.
+
 ## 🛠️ Free DevOps tools
 
 **[▶ Open free DevOps tools](https://deploy-and-grow.github.io/devops-daily-challenge/tools/)** — no signup, runs in your browser:
