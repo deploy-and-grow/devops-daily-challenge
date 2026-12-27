@@ -20,6 +20,8 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 - 🐳 **Dockerfile Generator** — Node / Python / Java / Go, production-ready Dockerfile with one click
 - ⏰ **Cron Expression Maker** — pick a schedule, get the cron expression in plain English
+- 🔐 **chmod Calculator** — checkboxes to permission number, instantly
+- ✅ **YAML Validator** — basic client-side checks before you deploy
 
 ## 🎯 How it works
 
@@ -30,7 +32,7 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 ## 🔥 Today's challenge
 
-> **Your container starts... then immediately STOPS. Which command do you run FIRST?**
+> **502 Bad Gateway, but the app is RUNNING! What do you check FIRST?**
 >
 > Comment your answer on [today's reel](https://www.instagram.com/deploy.and.grow/) — solution tomorrow in Story + here.
 
@@ -40,7 +42,22 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 |---|-----------|-------|----------|
 | 1 | 3 waiters → 10 waiters, food still LATE. Why? | Kubernetes scaling | [Solution](solutions/001-kubernetes-scaling.md) |
 | 2 | Port already in use! Who is using it? | Linux | [Solution](solutions/002-port-in-use.md) |
-| 3 | Container starts, then stops. First command? | Docker | Tomorrow |
+| 3 | Container starts, then stops. First command? | Docker | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 4 | SSH Permission denied (publickey). Check first? | SSH | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 5 | Pod in CrashLoopBackOff. First command? | kubectl | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 6 | 502 but app is running. Check first? | Nginx | Tomorrow in Story |
+
+## 🐳 Docker Series (now running)
+
+One topic, finished properly — no random jumping:
+
+| Part | Topic | When |
+|------|-------|------|
+| 1 | Image vs Container | Mon 7:30 PM IST reel |
+| 2 | Dockerfile line by line | Tue reel |
+
+📚 Notes: [Docker Series notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md) · Full guide: [docker-guide](https://github.com/deploy-and-grow/docker-guide)
+📸 Reels: [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) — daily 1 PM problem, 7:30 PM DevOps (IST)
 
 ## 🛠️ Commands you'll actually use
 

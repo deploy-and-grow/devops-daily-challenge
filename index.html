@@ -44,13 +44,13 @@
   </div>
 
   <div class="card">
-    <span class="tag">TODAY'S CHALLENGE · KUBECTL</span>
-    <p class="q">Pod in CrashLoopBackOff! Which command do you run FIRST?</p>
+    <span class="tag">TODAY'S CHALLENGE · 502 BAD GATEWAY</span>
+    <p class="q">502 Bad Gateway, but the app is RUNNING! What do you check FIRST?</p>
     <div class="opts" id="opts">
-      <button data-ok="1"><code>kubectl describe pod &lt;name&gt;</code> — check Events first</button>
-      <button data-ok="0">Delete the pod and pray</button>
-      <button data-ok="0">Restart the whole cluster</button>
-      <button data-ok="0"><code>kubectl logs</code> only, nothing else</button>
+      <button data-ok="1">Nginx error logs — see why the upstream failed</button>
+      <button data-ok="0">Restart the whole server</button>
+      <button data-ok="0">Clear browser cache and wait</button>
+      <button data-ok="0">Buy a bigger server</button>
     </div>
     <p id="msg"></p>
     <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
@@ -60,7 +60,8 @@
     <span class="tag">PAST CHALLENGES</span>
     <div class="well">
       <p>☸️ <b>Kubernetes:</b> 3 waiters → 10 waiters, food still LATE. Why?<br>
-      🐧 <b>Linux:</b> Port already in use! Who is using it?</p>
+      🐧 <b>Linux:</b> Port already in use! Who is using it?<br>
+      ☸️ <b>kubectl:</b> Pod in CrashLoopBackOff — first command?</p>
       <p style="margin-top:10px">Solutions: <a href="https://github.com/deploy-and-grow/devops-daily-challenge/tree/main/solutions">github.com/deploy-and-grow/devops-daily-challenge</a></p>
     </div>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="https://github.com/deploy-and-grow/devops-daily-challenge" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>
@@ -74,9 +75,16 @@
   </div>
 
   <div class="card">
+    <span class="tag">DOCKER SERIES 🐳</span>
+    <p class="q">Part 1: Image vs Container — Mon 7:30 PM</p>
+    <p class="sub">Part 2: Dockerfile line by line — Tue. Notes ready on GitHub, reels on @deploy.and.grow.</p>
+    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes</a>
+  </div>
+
+  <div class="card">
     <span class="tag">FREE TOOLS</span>
-    <p class="q">🐳 Dockerfile Generator · ⏰ Cron Maker</p>
-    <p class="sub">Free DevOps tools, no signup — generate a production Dockerfile and cron expressions in seconds.</p>
+    <p class="q">🐳 Dockerfile · ⏰ Cron · 🔐 chmod · ✅ YAML</p>
+    <p class="sub">Free DevOps tools, no signup — Dockerfile Generator, Cron Maker, chmod Calculator and YAML Validator — in seconds.</p>
     <a class="cta" href="tools/">🛠️ Open free DevOps tools</a>
   </div>
 
@@ -91,10 +99,10 @@
     const ok=b.dataset.ok==='1';
     b.classList.add(ok?'right':'wrong');
     if(ok){
-      msg.textContent='✅ Correct! describe shows Events/reason first, then logs --previous. Full answer on Answers page.';
+      msg.textContent='✅ Correct! Nginx error logs first, then check proxy_pass port matches where the app listens. Full answer tomorrow in Story + Answers page.';
       if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
     }else{
-      msg.textContent='❌ Not first. Check the pod Events first. Try again!';
+      msg.textContent='❌ Not first. The app is running — check what Nginx is complaining about. Try again!';
     }
   });
 </script>
