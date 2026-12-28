@@ -32,9 +32,11 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 ## 🔥 Today's challenge
 
-> **502 Bad Gateway, but the app is RUNNING! What do you check FIRST?**
+> **Confusing Concepts #1 — JavaScript: `null == undefined`, true or false?**
 >
-> Comment your answer on [today's reel](https://www.instagram.com/deploy.and.grow/) — solution tomorrow in Story + here.
+> Plus today's Docker Series Part 1 challenge: **container stops — does the data inside survive?** ([Part 1 notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md))
+>
+> Comment your answer on [today's reel](https://www.instagram.com/deploy.and.grow/) — solution tomorrow in Story + [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
 ## 📚 Past challenges
 
@@ -45,7 +47,7 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 | 3 | Container starts, then stops. First command? | Docker | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 4 | SSH Permission denied (publickey). Check first? | SSH | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 5 | Pod in CrashLoopBackOff. First command? | kubectl | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 6 | 502 but app is running. Check first? | Nginx | Tomorrow in Story |
+| 6 | 502 but app is running. Check first? | Nginx | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 
 ## 🐳 Docker Series (now running)
 
