@@ -32,9 +32,9 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 ## 🔥 Today's challenge
 
-> **Python: `0.1 + 0.2 == 0.3` — True or False?** Bonus: `round(0.1 + 0.2, 2) == 0.3`?
+> **Wednesday Python: `a = [1, 2]`, `b = [1, 2]` — `a == b` True, `a is b` False. Why?** Bonus: `x = 256, y = 256, x is y`? And 257?
 >
-> Plus today's Docker Series Part 2 challenge: **`COPY . .` before `pip install` — good or bad? Why?** ([Part 2 notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md))
+> Plus Wednesday's Docker Series Part 3 (Volumes) challenge: **volume bhi delete kar diya, data wapas aayega?** ([Part 3 notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md)) · Part 4 Networking Thu · Part 5 Docker Compose Fri, coming.
 >
 > Comment your answer on [today's reel](https://www.instagram.com/deploy.and.grow/) — solution tomorrow in Story + [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
@@ -50,6 +50,8 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 | 6 | 502 but app is running. Check first? | Nginx | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 7 | `null == undefined`, true or false? | JavaScript | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 8 | Container stops — does data survive? | Docker Part 1 | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 9 | `0.1 + 0.2 == 0.3`, True or False? | Python float | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 10 | `COPY . .` before `pip install` — good or bad? | Docker Part 2 | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 
 ## 🐳 Docker Series (now running)
 
@@ -58,8 +60,10 @@ One topic, finished properly — no random jumping:
 | Part | Topic | When |
 |------|-------|------|
 | 1 | Image vs Container | Mon 7:30 PM IST reel — live |
-| 2 | Dockerfile line by line | Tue 7:30 PM IST reel — live today |
+| 2 | Dockerfile line by line | Tue 7:30 PM IST reel — live |
 | 3 | Volumes | Wed 7:30 PM IST reel |
+| 4 | Networking | Thu 7:30 PM IST reel |
+| 5 | Docker Compose | Fri 7:30 PM IST reel — coming |
 
 📚 Notes: [Docker Series notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md) · Full guide: [docker-guide](https://github.com/deploy-and-grow/docker-guide)
 📸 Reels: [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) — daily 1 PM problem, 7:30 PM DevOps (IST)
