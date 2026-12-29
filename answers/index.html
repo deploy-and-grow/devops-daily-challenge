@@ -35,6 +35,12 @@ a{color:#0e7490;font-weight:700}.small{font-size:13px;color:#5b6b7d;text-align:c
 <div class="card"><p class="tag">DOCKER SERIES PART 1</p><h2>Container stops — does the data survive?</h2>
 <div class="ans">Answer: Without a volume, data inside the container is lost when it is removed. Use a <b>volume</b> so data survives container restarts and removal.</div></div>
 
+<div class="card"><p class="tag">PYTHON · FLOAT</p><h2>0.1 + 0.2 == 0.3 — True or False? And round(0.1 + 0.2, 2) == 0.3?</h2>
+<div class="ans">Answer: <b>False</b> directly — <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code> because binary cannot store 0.1 exactly. Never <code>==</code> a float directly; use <code>round()</code>, and <code>Decimal</code> for money. Bonus: <code>round(0.1 + 0.2, 2) == 0.3</code> is <b>True</b>.</div></div>
+
+<div class="card"><p class="tag">DOCKER SERIES PART 2</p><h2>COPY . . before pip install — good or bad?</h2>
+<div class="ans">Answer: <b>BAD</b> — it breaks the build cache. Any small code change invalidates that layer, so <code>pip install</code> reruns fully on every build. Fix: copy <code>requirements.txt</code> first, <code>RUN pip install</code>, then <code>COPY . .</code> — dependencies stay cached unless requirements change.</div></div>
+
 <div class="card"><p class="tag">MORE</p><h2>Free tools & daily challenge</h2>
 <p><a href="../">DevOps Daily Challenge</a> · <a href="../tools/">Free DevOps Tools</a> · <a href="https://github.com/deploy-and-grow/docker-guide">Docker Guide</a></p>
 <a class="cta" href="https://www.instagram.com/deploy.and.grow/">📸 Follow @deploy.and.grow — new reel daily</a></div>

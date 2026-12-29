@@ -44,13 +44,13 @@
   </div>
 
   <div class="card">
-    <span class="tag">TODAY'S CHALLENGE · CONFUSING CONCEPTS #1</span>
-    <p class="q">JavaScript: <code>null == undefined</code> — true or false?</p>
+    <span class="tag">TODAY'S CHALLENGE · PYTHON</span>
+    <p class="q">Python: <code>0.1 + 0.2 == 0.3</code> — True or False?</p>
     <div class="opts" id="opts">
-      <button data-ok="1">true — loose equality treats them as equal</button>
-      <button data-ok="0">false — they are different types</button>
-      <button data-ok="0">Error — cannot compare null</button>
-      <button data-ok="0">undefined</button>
+      <button data-ok="0">True — 0.1 + 0.2 is exactly 0.3</button>
+      <button data-ok="1">False — float gives 0.30000000000000004</button>
+      <button data-ok="0">Error — cannot add floats</button>
+      <button data-ok="0">None</button>
     </div>
     <p id="msg"></p>
     <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
@@ -62,7 +62,8 @@
       <p>☸️ <b>Kubernetes:</b> 3 waiters → 10 waiters, food still LATE. Why?<br>
       🐧 <b>Linux:</b> Port already in use! Who is using it?<br>
       ☸️ <b>kubectl:</b> Pod in CrashLoopBackOff — first command?<br>
-      🔧 <b>502:</b> App running, site down — check FIRST?</p>
+      🔧 <b>502:</b> App running, site down — check FIRST?<br>
+      🟨 <b>JavaScript:</b> null == undefined — true or false?</p>
       <p style="margin-top:10px">Solutions: <a href="https://github.com/deploy-and-grow/devops-daily-challenge/tree/main/solutions">github.com/deploy-and-grow/devops-daily-challenge</a></p>
     </div>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="https://github.com/deploy-and-grow/devops-daily-challenge" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>
@@ -71,16 +72,16 @@
   <div class="card">
     <span class="tag">ALL ANSWERS</span>
     <p class="q">✅ Every challenge answer, one page</p>
-    <p class="sub">Kubernetes, Linux, Docker, SSH, kubectl, 502, == vs === and more.</p>
+    <p class="sub">Kubernetes, Linux, Docker, SSH, kubectl, 502, == vs ===, Python float and more.</p>
     <a class="cta" href="answers/">📖 Open all answers</a>
   </div>
 
   <div class="card">
-    <span class="tag">DOCKER SERIES 🐳 · PART 1 LIVE TODAY</span>
-    <p class="q">Part 1: Image vs Container — today 7:30 PM</p>
-    <p class="sub">Today's Docker challenge: container stops — does the data inside survive? Part 2: Dockerfile line by line — Tue 7:30 PM.</p>
-    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 1)</a>
-    <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="answers/">✅ Part 1 answer on Answers page</a>
+    <span class="tag">DOCKER SERIES 🐳 · PART 2 LIVE TODAY</span>
+    <p class="q">Part 2: Dockerfile line by line — today 7:30 PM</p>
+    <p class="sub">Today's Docker challenge: COPY . . before pip install — good or bad? Why? Part 3: Volumes — Wed 7:30 PM.</p>
+    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 2)</a>
+    <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="answers/">✅ Part 2 answer on Answers page</a>
   </div>
 
   <div class="card">
@@ -101,10 +102,10 @@
     const ok=b.dataset.ok==='1';
     b.classList.add(ok?'right':'wrong');
     if(ok){
-      msg.textContent='✅ Correct! null == undefined is true (special loose-equality case), but null === undefined is false. Full answer tomorrow in Story + Answers page.';
+      msg.textContent='✅ Correct! 0.1 + 0.2 = 0.30000000000000004 in binary float, so == 0.3 is False. Use round(), and Decimal for money. Bonus challenge answer tomorrow in Story + Answers page.';
       if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
     }else{
-      msg.textContent='❌ Not quite. == converts types before comparing — think about what null and undefined both mean. Try again!';
+      msg.textContent='❌ Not quite. Computers store decimals in binary — 0.1 cannot be stored exactly. Try again!';
     }
   });
 </script>

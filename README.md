@@ -32,9 +32,9 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 
 ## 🔥 Today's challenge
 
-> **Confusing Concepts #1 — JavaScript: `null == undefined`, true or false?**
+> **Python: `0.1 + 0.2 == 0.3` — True or False?** Bonus: `round(0.1 + 0.2, 2) == 0.3`?
 >
-> Plus today's Docker Series Part 1 challenge: **container stops — does the data inside survive?** ([Part 1 notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md))
+> Plus today's Docker Series Part 2 challenge: **`COPY . .` before `pip install` — good or bad? Why?** ([Part 2 notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md))
 >
 > Comment your answer on [today's reel](https://www.instagram.com/deploy.and.grow/) — solution tomorrow in Story + [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
@@ -48,6 +48,8 @@ Learn DevOps the practical way — Docker, Kubernetes, Linux, Git, CI/CD — wit
 | 4 | SSH Permission denied (publickey). Check first? | SSH | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 5 | Pod in CrashLoopBackOff. First command? | kubectl | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 6 | 502 but app is running. Check first? | Nginx | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 7 | `null == undefined`, true or false? | JavaScript | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 8 | Container stops — does data survive? | Docker Part 1 | [Answers](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 
 ## 🐳 Docker Series (now running)
 
@@ -55,8 +57,9 @@ One topic, finished properly — no random jumping:
 
 | Part | Topic | When |
 |------|-------|------|
-| 1 | Image vs Container | Mon 7:30 PM IST reel |
-| 2 | Dockerfile line by line | Tue reel |
+| 1 | Image vs Container | Mon 7:30 PM IST reel — live |
+| 2 | Dockerfile line by line | Tue 7:30 PM IST reel — live today |
+| 3 | Volumes | Wed 7:30 PM IST reel |
 
 📚 Notes: [Docker Series notes](https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md) · Full guide: [docker-guide](https://github.com/deploy-and-grow/docker-guide)
 📸 Reels: [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) — daily 1 PM problem, 7:30 PM DevOps (IST)
