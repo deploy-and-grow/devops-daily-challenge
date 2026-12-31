@@ -44,13 +44,13 @@
   </div>
 
   <div class="card">
-    <span class="tag">WEDNESDAY'S CHALLENGE · PYTHON · 1 PM REEL</span>
-    <p class="q">Python: <code>a = [1, 2]</code>, <code>b = [1, 2]</code> — <code>a == b</code> True, <code>a is b</code> False. Why?</p>
+    <span class="tag">THURSDAY'S CHALLENGE · PYTHON · 1 PM REEL</span>
+    <p class="q">Python: <code>a = [1, 2]</code>, <code>b = a</code>, <code>b.append(3)</code> — now <code>a = ?</code> Reference or copy?</p>
     <div class="opts" id="opts">
-      <button data-ok="1">== checks the value, is checks the memory / identity</button>
-      <button data-ok="0">== checks the memory, is checks the value</button>
-      <button data-ok="0">Both check the same thing — it is a bug</button>
-      <button data-ok="0">Lists cannot be compared with ==</button>
+      <button data-ok="0">[1, 2] — b is a separate copy</button>
+      <button data-ok="1">[1, 2, 3] — b = a is a reference, same list</button>
+      <button data-ok="0">Error — you cannot append through b</button>
+      <button data-ok="0">[3] — a gets replaced</button>
     </div>
     <p id="msg"></p>
     <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
@@ -65,7 +65,9 @@
       🔧 <b>502:</b> App running, site down — check FIRST?<br>
       🟨 <b>JavaScript:</b> null == undefined — true or false?<br>
       🐍 <b>Python float:</b> 0.1 + 0.2 == 0.3 — True or False?<br>
-      🐳 <b>Docker Part 2:</b> COPY . . before pip install — good or bad?</p>
+      🐳 <b>Docker Part 2:</b> COPY . . before pip install — good or bad?<br>
+      🐍 <b>Python == vs is:</b> a == b True, a is b False. Why?<br>
+      🐳 <b>Docker Part 3:</b> Volume delete kar diya — data wapas aayega?</p>
       <p style="margin-top:10px">Solutions: <a href="https://github.com/deploy-and-grow/devops-daily-challenge/tree/main/solutions">github.com/deploy-and-grow/devops-daily-challenge</a></p>
     </div>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="https://github.com/deploy-and-grow/devops-daily-challenge" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>
@@ -74,16 +76,16 @@
   <div class="card">
     <span class="tag">ALL ANSWERS</span>
     <p class="q">✅ Every challenge answer, one page</p>
-    <p class="sub">Kubernetes, Linux, Docker, SSH, kubectl, 502, == vs ===, Python float, == vs is, Volumes, list copy and Networking.</p>
+    <p class="sub">Kubernetes, Linux, Docker, SSH, kubectl, 502, == vs ===, Python float, == vs is and Volumes.</p>
     <a class="cta" href="answers/">📖 Open all answers</a>
   </div>
 
   <div class="card">
-    <span class="tag">DOCKER SERIES 🐳 · PART 3 WED · PART 4 THU · PART 5 FRI</span>
-    <p class="q">Part 3: Volumes — TODAY Wed 7:30 PM</p>
-    <p class="sub">Container delete = data delete? Wed challenge: volume bhi delete kar diya, data wapas aayega?<br>
-    Part 4: Networking — Thu 7:30 PM · Part 5: Docker Compose — Fri, coming.</p>
-    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 3–5)</a>
+    <span class="tag">DOCKER SERIES 🐳 · PART 4 THU · PART 5 FRI</span>
+    <p class="q">Part 4: Networking — TODAY Thu 7:30 PM</p>
+    <p class="sub">Container A can't reach B. Why? Thu challenge: host = localhost:5432 — database connect kyun nahi ho raha?<br>
+    Part 3: Volumes — live · Part 5: Docker Compose — Fri 7:30 PM, coming.</p>
+    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 4–5)</a>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="answers/">✅ Series answers on Answers page</a>
   </div>
 
@@ -105,10 +107,10 @@
     const ok=b.dataset.ok==='1';
     b.classList.add(ok?'right':'wrong');
     if(ok){
-      msg.textContent='✅ Correct! == checks the value (same, so True), is checks identity / memory (two separate lists, so False). Value ke liye ==, identity ke liye is. Bonus challenge: x = 256, y = 256, x is y? And 257? Answer tomorrow in Story.';
+      msg.textContent='✅ Correct! b = a does not copy — both point to the same list, so b.append(3) changes a too: [1, 2, 3]. Copy chahiye to a.copy() use karo. Bonus challenge: nested list me .copy() ke baad andar wali list change ki to? Answer tomorrow in Story.';
       if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
     }else{
-      msg.textContent='❌ Not quite. Socho: value same hai, lekin kya dono ek hi list hain? Try again!';
+      msg.textContent='❌ Not quite. Socho: b = a ne copy banaya, ya sirf ek aur naam diya usi list ko? Try again!';
     }
   });
 </script>
