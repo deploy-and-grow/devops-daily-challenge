@@ -44,13 +44,13 @@
   </div>
 
   <div class="card">
-    <span class="tag">THURSDAY'S CHALLENGE · PYTHON · 1 PM REEL</span>
-    <p class="q">Python: <code>a = [1, 2]</code>, <code>b = a</code>, <code>b.append(3)</code> — now <code>a = ?</code> Reference or copy?</p>
+    <span class="tag">FRIDAY'S CHALLENGE · PYTHON · 1 PM REEL</span>
+    <p class="q">Python: <code>def add(x, items=[])</code> — <code>add(1)</code>, then <code>add(2)</code>. Second call = ?</p>
     <div class="opts" id="opts">
-      <button data-ok="0">[1, 2] — b is a separate copy</button>
-      <button data-ok="1">[1, 2, 3] — b = a is a reference, same list</button>
-      <button data-ok="0">Error — you cannot append through b</button>
-      <button data-ok="0">[3] — a gets replaced</button>
+      <button data-ok="0">[2] — fresh empty list every call</button>
+      <button data-ok="1">[1, 2] — same default list every call</button>
+      <button data-ok="0">Error — mutable default not allowed</button>
+      <button data-ok="0">[1] — second call is ignored</button>
     </div>
     <p id="msg"></p>
     <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
@@ -67,7 +67,9 @@
       🐍 <b>Python float:</b> 0.1 + 0.2 == 0.3 — True or False?<br>
       🐳 <b>Docker Part 2:</b> COPY . . before pip install — good or bad?<br>
       🐍 <b>Python == vs is:</b> a == b True, a is b False. Why?<br>
-      🐳 <b>Docker Part 3:</b> Volume delete kar diya — data wapas aayega?</p>
+      🐳 <b>Docker Part 3:</b> Volume delete kar diya — data wapas aayega?<br>
+      🐍 <b>Python list:</b> b = a, b.append(3) — a = ? Reference or copy?<br>
+      🐳 <b>Docker Part 4:</b> Container A can't reach B — host = localhost kyun fail?</p>
       <p style="margin-top:10px">Solutions: <a href="https://github.com/deploy-and-grow/devops-daily-challenge/tree/main/solutions">github.com/deploy-and-grow/devops-daily-challenge</a></p>
     </div>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="https://github.com/deploy-and-grow/devops-daily-challenge" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>
@@ -81,11 +83,11 @@
   </div>
 
   <div class="card">
-    <span class="tag">DOCKER SERIES 🐳 · PART 4 THU · PART 5 FRI</span>
-    <p class="q">Part 4: Networking — TODAY Thu 7:30 PM</p>
-    <p class="sub">Container A can't reach B. Why? Thu challenge: host = localhost:5432 — database connect kyun nahi ho raha?<br>
-    Part 3: Volumes — live · Part 5: Docker Compose — Fri 7:30 PM, coming.</p>
-    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 4–5)</a>
+    <span class="tag">DOCKER SERIES 🐳 · PART 5 FRI · PART 6 SAT</span>
+    <p class="q">Part 5: Docker Compose — TODAY Fri 7:30 PM</p>
+    <p class="sub">5 docker run commands? One file. How? Fri challenge: docker compose down -v — data safe ya gone?<br>
+    Part 4: Networking — live · Part 6: Image size — Sat 8:30 PM, coming.</p>
+    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 5–6)</a>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="answers/">✅ Series answers on Answers page</a>
   </div>
 
@@ -107,10 +109,10 @@
     const ok=b.dataset.ok==='1';
     b.classList.add(ok?'right':'wrong');
     if(ok){
-      msg.textContent='✅ Correct! b = a does not copy — both point to the same list, so b.append(3) changes a too: [1, 2, 3]. Copy chahiye to a.copy() use karo. Bonus challenge: nested list me .copy() ke baad andar wali list change ki to? Answer tomorrow in Story.';
+      msg.textContent='✅ Correct! Default list sirf ek baar banti hai — har call me wahi list milti hai, isliye add(2) = [1, 2]. Fix: items=None likho, function ke andar nayi list banao. Bonus challenge reel me hai — answer tomorrow in Story.';
       if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
     }else{
-      msg.textContent='❌ Not quite. Socho: b = a ne copy banaya, ya sirf ek aur naam diya usi list ko? Try again!';
+      msg.textContent='❌ Not quite. Socho: items=[] kab banta hai — har call par, ya sirf ek baar? Try again!';
     }
   });
 </script>
