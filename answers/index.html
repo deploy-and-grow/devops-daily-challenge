@@ -47,6 +47,12 @@ a{color:#0e7490;font-weight:700}.small{font-size:13px;color:#5b6b7d;text-align:c
 <div class="card"><p class="tag">DOCKER SERIES PART 3 · VOLUMES · WEDNESDAY</p><h2>Volume bhi delete kar diya — data wapas aayega?</h2>
 <div class="ans">Answer: <b>NO</b> — unless you have a backup. Deleting the container alone keeps the volume (and its data) safe, because the volume lives outside the container. But <code>docker volume rm mydata</code> permanently removes the volume and its data — Docker keeps no recycle bin for it. Backup first if it matters.</div></div>
 
+<div class="card"><p class="tag">PYTHON · LIST REFERENCE VS COPY · THURSDAY</p><h2>a = [[1], [2]], b = a.copy(), b[0].append(9) — a = ?</h2>
+<div class="ans">Answer: <code>a = [[1, 9], [2]]</code> — <code>b = a.copy()</code> is a <b>shallow copy</b>: new outer list, but the inner lists are still shared, so <code>b[0].append(9)</code> also changes <code>a[0]</code>. For a full, separate copy use <code>copy.deepcopy(a)</code>. And plain <code>b = a</code> is no copy at all — both names point to the same list.</div></div>
+
+<div class="card"><p class="tag">DOCKER SERIES PART 4 · NETWORKING · THURSDAY</p><h2>Container A can't reach container B — host = localhost kyun fail?</h2>
+<div class="ans">Answer: <code>localhost</code> means <b>this container itself</b>, not the database — so <code>localhost:5432</code> fails. Use the service / container name instead: <code>host = db</code> (<code>db:5432</code>), and put both containers on the same custom network so Docker DNS finds <code>db</code> for you. In Docker, names are addresses.</div></div>
+
 <div class="card"><p class="tag">MORE</p><h2>Free tools & daily challenge</h2>
 <p><a href="../">DevOps Daily Challenge</a> · <a href="../tools/">Free DevOps Tools</a> · <a href="https://github.com/deploy-and-grow/docker-guide">Docker Guide</a></p>
 <a class="cta" href="https://www.instagram.com/deploy.and.grow/">📸 Follow @deploy.and.grow — new reel daily</a></div>
