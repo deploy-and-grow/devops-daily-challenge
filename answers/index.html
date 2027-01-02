@@ -53,6 +53,12 @@ a{color:#0e7490;font-weight:700}.small{font-size:13px;color:#5b6b7d;text-align:c
 <div class="card"><p class="tag">DOCKER SERIES PART 4 · NETWORKING · THURSDAY</p><h2>Container A can't reach container B — host = localhost kyun fail?</h2>
 <div class="ans">Answer: <code>localhost</code> means <b>this container itself</b>, not the database — so <code>localhost:5432</code> fails. Use the service / container name instead: <code>host = db</code> (<code>db:5432</code>), and put both containers on the same custom network so Docker DNS finds <code>db</code> for you. In Docker, names are addresses.</div></div>
 
+<div class="card"><p class="tag">PYTHON · MUTABLE DEFAULT · FRIDAY</p><h2>def f(a=[]): a.append(1); return a — f(), then f() = ?</h2>
+<div class="ans">Answer: First call returns <code>[1]</code>, second call returns <code>[1, 1]</code> — the default list is created once when the function is defined and shared across calls, so each append accumulates. Fix: <code>def f(a=None)</code> and create a new list inside when <code>a is None</code>.</div></div>
+
+<div class="card"><p class="tag">DOCKER SERIES PART 5 · COMPOSE · FRIDAY</p><h2>docker compose down -v kar diya, DB data bachega ya gaya?</h2>
+<div class="ans">Answer: <b>Data gone</b> — <code>-v</code> removes the named volumes declared in the compose file along with the containers, unless you backed up first or the volume is external (<code>external: true</code>). Plain <code>docker compose down</code> (no <code>-v</code>) keeps volumes, so data survives.</div></div>
+
 <div class="card"><p class="tag">MORE</p><h2>Free tools & daily challenge</h2>
 <p><a href="../">DevOps Daily Challenge</a> · <a href="../tools/">Free DevOps Tools</a> · <a href="https://github.com/deploy-and-grow/docker-guide">Docker Guide</a></p>
 <a class="cta" href="https://www.instagram.com/deploy.and.grow/">📸 Follow @deploy.and.grow — new reel daily</a></div>
