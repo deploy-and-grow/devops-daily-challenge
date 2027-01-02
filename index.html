@@ -44,13 +44,13 @@
   </div>
 
   <div class="card">
-    <span class="tag">FRIDAY'S CHALLENGE · PYTHON · 1 PM REEL</span>
-    <p class="q">Python: <code>def add(x, items=[])</code> — <code>add(1)</code>, then <code>add(2)</code>. Second call = ?</p>
+    <span class="tag">SATURDAY'S CHALLENGE · PYTHON · 1 PM REEL</span>
+    <p class="q">Python: <code>a = [[]] * 3</code>, then <code>a[0].append(1)</code> — <code>a</code> = ? Three lists or one?</p>
     <div class="opts" id="opts">
-      <button data-ok="0">[2] — fresh empty list every call</button>
-      <button data-ok="1">[1, 2] — same default list every call</button>
-      <button data-ok="0">Error — mutable default not allowed</button>
-      <button data-ok="0">[1] — second call is ignored</button>
+      <button data-ok="0">[[1], [], []] — three separate lists</button>
+      <button data-ok="1">[[1], [1], [1]] — same inner list, repeated 3x</button>
+      <button data-ok="0">[[1]] — only one list stays</button>
+      <button data-ok="0">Error — list multiply not allowed</button>
     </div>
     <p id="msg"></p>
     <a class="cta" href="https://www.instagram.com/deploy.and.grow/" target="_blank" rel="noopener">📸 Follow @deploy.and.grow — solution tomorrow in Story</a>
@@ -69,7 +69,9 @@
       🐍 <b>Python == vs is:</b> a == b True, a is b False. Why?<br>
       🐳 <b>Docker Part 3:</b> Volume delete kar diya — data wapas aayega?<br>
       🐍 <b>Python list:</b> b = a, b.append(3) — a = ? Reference or copy?<br>
-      🐳 <b>Docker Part 4:</b> Container A can't reach B — host = localhost kyun fail?</p>
+      🐳 <b>Docker Part 4:</b> Container A can't reach B — host = localhost kyun fail?<br>
+      🐍 <b>Python mutable default:</b> def add(x, items=[]) — second call = ?<br>
+      🐳 <b>Docker Part 5:</b> docker compose down -v — data safe ya gone?</p>
       <p style="margin-top:10px">Solutions: <a href="https://github.com/deploy-and-grow/devops-daily-challenge/tree/main/solutions">github.com/deploy-and-grow/devops-daily-challenge</a></p>
     </div>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="https://github.com/deploy-and-grow/devops-daily-challenge" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>
@@ -83,11 +85,11 @@
   </div>
 
   <div class="card">
-    <span class="tag">DOCKER SERIES 🐳 · PART 5 FRI · PART 6 SAT</span>
-    <p class="q">Part 5: Docker Compose — LIVE 🐳</p>
-    <p class="sub">5 docker run commands? One file. How? <a href="https://www.instagram.com/reel/Dhp9bZgvDlx/" target="_blank" rel="noopener">Watch the Part 5 reel</a> · Fri challenge: docker compose down -v — data safe ya gone? Answer tomorrow in Story.<br>
-    Part 4: Networking — live · Part 6: Image size — Sat 8:30 PM, coming.</p>
-    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 5–6)</a>
+    <span class="tag">DOCKER SERIES 🐳 · PART 6 TODAY SAT 8:30 PM</span>
+    <p class="q">Part 6: Image Size — TODAY 8:30 PM 🐳</p>
+    <p class="sub">Image 1.2GB → 80MB, how? Sat challenge reel me hai — answer Sunday in Story.<br>
+    Part 5: Compose — <a href="https://www.instagram.com/reel/Dhp9bZgvDlx/" target="_blank" rel="noopener">live, watch the reel</a> · Part 7: Healthcheck — Sun 8:30 PM, coming.</p>
+    <a class="cta" href="https://github.com/deploy-and-grow/docker-guide/blob/main/SERIES.md" target="_blank" rel="noopener">📚 Read Docker Series notes (Part 6–7)</a>
     <a class="cta" style="background:linear-gradient(90deg,#0e7490,#059669)" href="answers/">✅ Series answers on Answers page</a>
   </div>
 
@@ -109,10 +111,10 @@
     const ok=b.dataset.ok==='1';
     b.classList.add(ok?'right':'wrong');
     if(ok){
-      msg.textContent='✅ Correct! Default list sirf ek baar banti hai — har call me wahi list milti hai, isliye add(2) = [1, 2]. Fix: items=None likho, function ke andar nayi list banao. Bonus challenge reel me hai — answer tomorrow in Story.';
+      msg.textContent='✅ Correct! Multiply reference repeat karta hai, copy nahi banata — ek hi inner list teen baar hai, isliye teeno me 1 dikhta hai. Fix: [[] for _ in range(3)] likho, har list alag banegi. Bonus challenge reel me hai — answer tomorrow in Story.';
       if(s.last!==today){s.score++;s.streak=(s.last===new Date(Date.now()-864e5).toISOString().slice(0,10))?s.streak+1:1;s.last=today;localStorage.setItem('dag',JSON.stringify(s));render()}
     }else{
-      msg.textContent='❌ Not quite. Socho: items=[] kab banta hai — har call par, ya sirf ek baar? Try again!';
+      msg.textContent='❌ Not quite. Socho: [[]] * 3 copy banata hai ya same reference repeat karta hai? Try again!';
     }
   });
 </script>
